@@ -27,8 +27,17 @@ struct InspectorView: View {
     @ViewBuilder private var content: some View {
         switch model.state {
         case .loading:
-            ProgressView("Looking for SocialSpec files…")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            VStack(spacing: 8) {
+                ProgressView("Looking for SocialSpec files…")
+                if let step = model.step {
+                    Text(step.line)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+            }
+            .padding()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .message(let text):
             ContentUnavailableView {
                 Label("No profile to show", systemImage: "person.crop.circle.badge.questionmark")

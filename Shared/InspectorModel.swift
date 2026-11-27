@@ -14,6 +14,8 @@ final class InspectorModel {
     let input: [String]
     let loader: ProfileLoader
     private(set) var state: State = .loading
+    /// What the load is waiting on, shown under the spinner.
+    private(set) var step: LoadStep?
     var tab: InspectorTab = .blog
 
     init(input: [String], loader: ProfileLoader) {
@@ -26,7 +28,9 @@ final class InspectorModel {
             state = .message(InspectorMessage.notAProfile(input))
             return
         }
-        let outcome = await loader.load(ref)
+        let outcome = await loader.load(ref) { step in
+            Task { @MainActor in self.step = step }
+        }
         if case .found(let profile) = outcome {
             let site = profile.site
             let parsed = await Task.detached(priority: .userInitiated) { ParsedSite(site) }.value
