@@ -18,7 +18,7 @@ struct SocialSpecInspectorMacApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
         }
         .commands {
             CommandGroup(after: .appInfo) {
