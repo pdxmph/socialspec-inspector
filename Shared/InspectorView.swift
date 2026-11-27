@@ -13,12 +13,32 @@ struct InspectorView: View {
                 #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
                 #endif
+                #if os(iOS)
                 .toolbar {
                     if let onClose {
                         ToolbarItem(placement: .confirmationAction) { Button("Done", action: onClose) }
                     }
                 }
+                #endif
         }
+        #if os(macOS)
+        // A Mac share sheet has no window toolbar, so the Done button goes in a bar of its own.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if let onClose {
+                HStack {
+                    Spacer()
+                    Button("Done", action: onClose)
+                        .keyboardShortcut(.defaultAction)
+                    Button("", action: onClose)
+                        .keyboardShortcut(.cancelAction)
+                        .hidden()
+                        .frame(width: 0)
+                }
+                .padding(10)
+                .background(.bar)
+            }
+        }
+        #endif
         .task { await model.start() }
         // Links in someone else's content may only open web, mail and phone links.
         .environment(\.openURL, OpenURLAction { url in SafeURL.allowed(url) ? .systemAction : .discarded })
