@@ -1,0 +1,107 @@
+name: SocialSpecInspector
+options:
+  bundleIdPrefix: com.mph
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  FactoryUpdates:                      # in-app updates for ad hoc iOS builds (factory: swift/FactoryUpdates)
+    path: ../factory/swift/FactoryUpdates
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.0
+settings:
+  base:
+    DEVELOPMENT_TEAM: WS4GXJ44LJ
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: "YES"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  SocialSpecInspector:
+    type: application
+    platform: iOS
+    sources:
+      - path: SocialSpecInspector
+      - path: Shared
+    dependencies:
+      - package: FactoryUpdates
+    info:
+      path: SocialSpecInspector/Info.plist
+      properties:
+        CFBundleDisplayName: "SocialSpec Inspector"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: SocialSpecInspector/SocialSpecInspector.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.mph.SocialSpecInspector
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mph.SocialSpecInspector
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  SocialSpecInspectorMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: SocialSpecInspectorMac
+      - path: Shared
+    dependencies:
+      - package: Sparkle
+        product: Sparkle
+    info:
+      path: SocialSpecInspectorMac/Info.plist
+      properties:
+        CFBundleDisplayName: "SocialSpec Inspector"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        SUFeedURL: https://dist.puddingtime.net/socialspec-inspector/mac/appcast.xml
+        SUPublicEDKey: whpktcoPO6Q2Yb7PzOcM+wjVkLxGWgawSVCeockyn7Y=
+        SUEnableInstallerLauncherService: true
+        SUEnableAutomaticChecks: true
+    entitlements:
+      path: SocialSpecInspectorMac/SocialSpecInspectorMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - WS4GXJ44LJ.com.mph.SocialSpecInspector
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)com.mph.SocialSpecInspector
+        com.apple.security.temporary-exception.mach-lookup.global-name:
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spks
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spki
+        com.apple.application-identifier: $(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)
+        com.apple.developer.team-identifier: WS4GXJ44LJ
+    settings:
+      base:
+        PRODUCT_NAME: "SocialSpec Inspector"
+        PRODUCT_BUNDLE_IDENTIFIER: com.mph.SocialSpecInspector.Mac
+        ENABLE_HARDENED_RUNTIME: "YES"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_DEBUG_DYLIB: "NO"
+schemes:
+  SocialSpecInspector:
+    build:
+      targets:
+        SocialSpecInspector: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  SocialSpecInspectorMac:
+    build:
+      targets:
+        SocialSpecInspectorMac: all
+    run:
+      config: Debug
+    archive:
+      config: Release

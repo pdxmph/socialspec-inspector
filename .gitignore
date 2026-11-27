@@ -1,0 +1,5 @@
+build/
+*.xcodeproj
+.claude/TASKS.md
+.DS_Store
+.swiftpm/

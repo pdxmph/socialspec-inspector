@@ -1,0 +1,24 @@
+# The factory's manifest for this app: `factory` (~/code/factory) reads it for build and release.
+slug: socialspec-inspector                  # dist folder and apps.json key
+name: "SocialSpec Inspector"
+blurb: "SocialSpec profiles from your Mastodon app"
+project: project.yml           # relative; xcodegen is run before every build
+platforms:
+  ios:
+    scheme: SocialSpecInspector
+    bundle_id: com.mph.SocialSpecInspector
+    iconset: SocialSpecInspector/Assets.xcassets/AppIcon.appiconset   # the icon on the install page
+  mac:
+    scheme: SocialSpecInspectorMac
+    bundle_id: com.mph.SocialSpecInspector.Mac
+    main_target: SocialSpecInspectorMac
+    product_name: "SocialSpec Inspector"
+    profiles: [com.mph.SocialSpecInspector.Mac]   # embedded Developer ID profiles
+    sparkle_key: socialspec-inspector-sparkle-ed25519.key     # filename under SPARKLE_KEY_DIR
+    helpers: []                                  # extra signed binaries
+# Release gates: entitlements required in every signed Mac bundle, beyond the defaults (sandbox,
+# app group, app id). An app without a shared keychain group drops keychain-access-groups here.
+# An app that deliberately doesn't claim a default (an unsandboxed app) lists it under
+# skip_entitlements, e.g. skip_entitlements: [com.apple.security.app-sandbox].
+checks:
+  entitlements: [keychain-access-groups]
