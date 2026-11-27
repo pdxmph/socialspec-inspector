@@ -6,6 +6,8 @@ options:
     macOS: "26.0"
   createIntermediateGroups: true
 packages:
+  SocialSpecCore:
+    path: .
   FactoryUpdates:                      # in-app updates for ad hoc iOS builds (factory: swift/FactoryUpdates)
     path: ../factory/swift/FactoryUpdates
   Sparkle:
@@ -29,6 +31,8 @@ targets:
       - path: SocialSpecInspector
       - path: Shared
     dependencies:
+      - package: SocialSpecCore
+        product: SocialSpecCore
       - package: FactoryUpdates
     info:
       path: SocialSpecInspector/Info.plist
@@ -40,9 +44,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
     entitlements:
       path: SocialSpecInspector/SocialSpecInspector.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.com.mph.SocialSpecInspector
+      properties: {}
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mph.SocialSpecInspector
@@ -54,6 +56,8 @@ targets:
       - path: SocialSpecInspectorMac
       - path: Shared
     dependencies:
+      - package: SocialSpecCore
+        product: SocialSpecCore
       - package: Sparkle
         product: Sparkle
     info:
