@@ -15,7 +15,7 @@ final class ShareViewController: NSViewController {
     private func present() async {
         let items = extensionContext?.inputItems as? [NSExtensionItem] ?? []
         let strings = await SharedInput.strings(in: items)
-        host(ReceivedView(strings: strings, onClose: close))
+        host(InspectorView(model: InspectorModel(input: strings, loader: .live), onClose: close))
     }
 
     private func host<Content: View>(_ content: Content) {
