@@ -1,19 +1,8 @@
 import SwiftUI
 
-/// The first screen, shared by every platform target. Replace it with the app.
+/// Temporary root until the home screen (Task 14): the inspector on a known SocialSpec profile.
 struct ContentView: View {
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "hammer")
-                .font(.largeTitle)
-                .foregroundStyle(.tint)
-            Text("SocialSpec Inspector")
-                .font(.title)
-        }
-        .padding()
+        InspectorView(model: InspectorModel(input: ["@mph@hachyderm.io"], loader: .live))
     }
-}
-
-#Preview {
-    ContentView()
 }

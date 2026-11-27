@@ -1,0 +1,86 @@
+import SwiftUI
+import SocialSpecCore
+
+/// A person's SocialSpec profile: header, trust line and the tabs their site has.
+struct InspectorView: View {
+    @State var model: InspectorModel
+    var onClose: (() -> Void)?
+
+    var body: some View {
+        NavigationStack {
+            content
+                .navigationTitle("SocialSpec")
+                #if os(iOS)
+                .navigationBarTitleDisplayMode(.inline)
+                #endif
+                .toolbar {
+                    if let onClose {
+                        ToolbarItem(placement: .confirmationAction) { Button("Done", action: onClose) }
+                    }
+                }
+        }
+        .task { await model.start() }
+    }
+
+    @ViewBuilder private var content: some View {
+        switch model.state {
+        case .loading:
+            ProgressView("Looking for SocialSpec files…")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        case .message(let text):
+            ContentUnavailableView {
+                Label("No profile to show", systemImage: "person.crop.circle.badge.questionmark")
+            } description: {
+                Text(text).textSelection(.enabled)
+            }
+        case .loaded(let profile):
+            loaded(profile)
+        }
+    }
+
+    private func loaded(_ profile: SocialProfile) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(profile.account.displayName.isEmpty ? profile.account.acct : profile.account.displayName)
+                    .font(.title2.bold())
+                Text("@\(profile.account.acct)")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                TrustLineView(site: profile.site.origin, trust: profile.trust)
+                if profile.site.tabs.count > 1 {
+                    Picker("Section", selection: $model.tab) {
+                        ForEach(profile.site.tabs, id: \.self) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .padding(.top, 6)
+                }
+            }
+            .padding()
+            Divider()
+            tabContent(profile)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+    }
+
+    @ViewBuilder private func tabContent(_ profile: SocialProfile) -> some View {
+        let site = profile.site
+        switch model.tab {
+        case .blog:
+            if let feedURL = site.feedURL { BlogView(feedURL: feedURL, fetcher: model.loader.fetcher) }
+        case .about:
+            if let about = site.about { AboutView(about: about, fileURL: site.aboutURL ?? site.origin) }
+        case .following:
+            if let text = site.following { FollowingView(opml: text) }
+        case .contact:
+            if let text = site.contact { ContactView(vcard: text, siteName: site.origin.displayHost) }
+        }
+    }
+}
+
+/// Shown in a tab whose file didn't parse.
+struct UnreadableFileView: View {
+    var body: some View {
+        ContentUnavailableView("Couldn't read this file.", systemImage: "doc.questionmark")
+    }
+}
