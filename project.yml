@@ -10,6 +10,9 @@ packages:
     path: .
   FactoryUpdates:                      # in-app updates for ad hoc iOS builds (factory: swift/FactoryUpdates)
     path: ../factory/swift/FactoryUpdates
+  MarkdownUI:
+    url: https://github.com/gonzalezreal/swift-markdown-ui
+    exactVersion: 2.4.1
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
     exactVersion: 2.10.0
@@ -33,6 +36,8 @@ targets:
     dependencies:
       - package: SocialSpecCore
         product: SocialSpecCore
+      - package: MarkdownUI
+        product: MarkdownUI
       - package: FactoryUpdates
       - target: SocialSpecInspectorShare
         embed: true
@@ -61,6 +66,8 @@ targets:
     dependencies:
       - package: SocialSpecCore
         product: SocialSpecCore
+      - package: MarkdownUI
+        product: MarkdownUI
       - target: SocialSpecInspectorMacShare
         embed: true
         codeSign: false
@@ -107,6 +114,8 @@ targets:
     dependencies:
       - package: SocialSpecCore
         product: SocialSpecCore
+      - package: MarkdownUI
+        product: MarkdownUI
     info:
       path: SocialSpecInspectorShare/Info.plist
       properties:
@@ -136,6 +145,8 @@ targets:
     dependencies:
       - package: SocialSpecCore
         product: SocialSpecCore
+      - package: MarkdownUI
+        product: MarkdownUI
     info:
       path: SocialSpecInspectorMacShare/Info.plist
       properties:
