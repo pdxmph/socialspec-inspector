@@ -5,7 +5,10 @@ import SocialSpecCore
 struct HomeView: View {
     @State private var query = ""
     @State private var inspecting: InspectRequest?
+    @State private var recents: [RecentLookup] = []
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    private let store = RecentLookupStore.shared
 
     private var canInspect: Bool { ProfileLink.parse(query) != nil }
 
@@ -25,6 +28,37 @@ struct HomeView: View {
                             .disabled(!canInspect)
                     }
                 }
+                if !recents.isEmpty {
+                    Section {
+                        ForEach(recents) { lookup in
+                            Button { inspecting = InspectRequest(text: "@\(lookup.handle)") } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(lookup.title).foregroundStyle(.primary)
+                                    Text("@\(lookup.handle)").font(.caption).foregroundStyle(.secondary)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu {
+                                Button(role: .destructive) { remove(lookup) } label: {
+                                    Label("Remove", systemImage: "trash")
+                                }
+                            }
+                        }
+                        .onDelete { offsets in offsets.map { recents[$0] }.forEach(remove) }
+                    } header: {
+                        HStack {
+                            Text(Copy.recentTitle)
+                            Spacer()
+                            Button(Copy.recentClear, action: clearRecents)
+                                .font(.caption)
+                                .textCase(nil)
+                        }
+                    } footer: {
+                        Text(Copy.recentNote)
+                    }
+                }
                 Section(Copy.howTitle) {
                     ForEach(Array(Copy.howSteps.enumerated()), id: \.offset) { i, step in
                         Label(step, systemImage: "\(i + 1).circle")
@@ -39,7 +73,9 @@ struct HomeView: View {
             }
             .formStyle(.grouped)
             .navigationTitle("SocialSpec Inspector")
-            .sheet(item: $inspecting) { request in
+            .onAppear(perform: reloadRecents)
+            .onChange(of: scenePhase) { _, phase in if phase == .active { reloadRecents() } }
+            .sheet(item: $inspecting, onDismiss: reloadRecents) { request in
                 InspectorView(model: InspectorModel(input: [request.text], loader: .live),
                               onClose: { inspecting = nil })
                     #if os(macOS)
@@ -47,6 +83,20 @@ struct HomeView: View {
                     #endif
             }
         }
+    }
+
+    private func reloadRecents() {
+        recents = store?.all() ?? []
+    }
+
+    private func remove(_ lookup: RecentLookup) {
+        store?.remove(handle: lookup.handle)
+        reloadRecents()
+    }
+
+    private func clearRecents() {
+        store?.clear()
+        reloadRecents()
     }
 
     private func inspect() {

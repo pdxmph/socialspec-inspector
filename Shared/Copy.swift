@@ -19,6 +19,9 @@ enum Copy {
     static let pasteTitle = "Look someone up"
     static let pastePlaceholder = "Profile link or @user@server"
     static let inspect = "Inspect"
+    static let recentTitle = "Recent"
+    static let recentClear = "Clear"
+    static let recentNote = "Kept on this device only."
     static let publishTitle = "Publish your own"
     static let publishIntro = """
     Put any of these files on your website, then link your site from your Mastodon profile \

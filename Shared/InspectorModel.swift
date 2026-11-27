@@ -13,14 +13,17 @@ final class InspectorModel {
 
     let input: [String]
     let loader: ProfileLoader
+    /// Where a found profile is remembered for the home screen's recent list.
+    let recents: RecentLookupStore?
     private(set) var state: State = .loading
     /// What the load is waiting on, shown under the spinner.
     private(set) var step: LoadStep?
     var tab: InspectorTab = .blog
 
-    init(input: [String], loader: ProfileLoader) {
+    init(input: [String], loader: ProfileLoader, recents: RecentLookupStore? = .shared) {
         self.input = input
         self.loader = loader
+        self.recents = recents
     }
 
     func start() async {
@@ -32,6 +35,7 @@ final class InspectorModel {
             Task { @MainActor in self.step = step }
         }
         if case .found(let profile) = outcome {
+            recents?.record(handle: ref.acct, name: profile.account.displayName)
             let site = profile.site
             let parsed = await Task.detached(priority: .userInitiated) { ParsedSite(site) }.value
             tab = profile.site.tabs.first ?? .blog

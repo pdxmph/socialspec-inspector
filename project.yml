@@ -61,11 +61,19 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     entitlements:
       path: SocialSpecInspector/SocialSpecInspector.entitlements
-      properties: {}
+      properties:
+        com.apple.security.application-groups:
+          - group.com.mph.SocialSpecInspector
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mph.SocialSpecInspector
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Manual signing with a development profile made through the App Store Connect API (it carries
+        # the App Group); Xcode's cloud signing can't make one (factory papercuts). Regenerate it when
+        # devices change.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "Apple Development"
+        PROVISIONING_PROFILE_SPECIFIER: "SocialSpec Inspector iOS Development"
   SocialSpecInspectorMac:
     type: application
     platform: macOS
@@ -140,11 +148,16 @@ targets:
               NSExtensionActivationSupportsText: true
     entitlements:
       path: SocialSpecInspectorShare/SocialSpecInspectorShare.entitlements
-      properties: {}
+      properties:
+        com.apple.security.application-groups:
+          - group.com.mph.SocialSpecInspector
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mph.SocialSpecInspector.Share
         APPLICATION_EXTENSION_API_ONLY: "YES"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "Apple Development"
+        PROVISIONING_PROFILE_SPECIFIER: "SocialSpec Inspector Share iOS Development"
   SocialSpecInspectorMacShare:
     type: app-extension
     platform: macOS
