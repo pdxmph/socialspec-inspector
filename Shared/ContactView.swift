@@ -9,17 +9,11 @@ import ContactsUI
 /// contact.vcf: how to reach this person, and a way to keep the card.
 struct ContactView: View {
     let vcard: String
+    let card: ContactCard
     let siteName: String
-    private let card: ContactCard
     #if os(iOS)
     @State private var addingContact = false
     #endif
-
-    init(vcard: String, siteName: String) {
-        self.vcard = vcard
-        self.siteName = siteName
-        card = ContactCard(vcard: vcard)
-    }
 
     var body: some View {
         if card.rows.isEmpty {

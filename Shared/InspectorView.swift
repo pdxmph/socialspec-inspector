@@ -20,6 +20,8 @@ struct InspectorView: View {
                 }
         }
         .task { await model.start() }
+        // Links in someone else's content may only open web, mail and phone links.
+        .environment(\.openURL, OpenURLAction { url in SafeURL.allowed(url) ? .systemAction : .discarded })
     }
 
     @ViewBuilder private var content: some View {
@@ -33,12 +35,12 @@ struct InspectorView: View {
             } description: {
                 Text(text).textSelection(.enabled)
             }
-        case .loaded(let profile):
-            loaded(profile)
+        case .loaded(let profile, let parsed):
+            loaded(profile, parsed)
         }
     }
 
-    private func loaded(_ profile: SocialProfile) -> some View {
+    private func loaded(_ profile: SocialProfile, _ parsed: ParsedSite) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(profile.account.displayName.isEmpty ? profile.account.acct : profile.account.displayName)
@@ -58,22 +60,26 @@ struct InspectorView: View {
             }
             .padding()
             Divider()
-            tabContent(profile)
+            tabContent(profile, parsed)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
     }
 
-    @ViewBuilder private func tabContent(_ profile: SocialProfile) -> some View {
+    @ViewBuilder private func tabContent(_ profile: SocialProfile, _ parsed: ParsedSite) -> some View {
         let site = profile.site
         switch model.tab {
         case .blog:
             if let feedURL = site.feedURL { BlogView(feedURL: feedURL, fetcher: model.loader.fetcher) }
         case .about:
-            if let about = site.about { AboutView(about: about, fileURL: site.aboutURL ?? site.origin) }
+            if let document = parsed.about {
+                AboutView(document: document, fileURL: site.aboutURL ?? site.origin, fetcher: model.loader.fetcher)
+            }
         case .following:
-            if let text = site.following { FollowingView(opml: text) }
+            if site.following != nil { FollowingView(document: parsed.following) }
         case .contact:
-            if let text = site.contact { ContactView(vcard: text, siteName: site.origin.displayHost) }
+            if let vcard = site.contact, let card = parsed.contact {
+                ContactView(vcard: vcard, card: card, siteName: site.origin.displayHost)
+            }
         }
     }
 }

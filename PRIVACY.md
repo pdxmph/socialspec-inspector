@@ -8,7 +8,7 @@ SocialSpec Inspector collects nothing about you.
   `/.well-known/following.opml`, `/.well-known/contact.vcf`) and their feed. These requests go straight from
   your device to those servers. Each one names the app in its User-Agent, as `SocialSpecInspector/<version>`.
 - **What it keeps.** Results are kept in memory for up to six hours while the app is running, then
-  forgotten. Nothing is written to disk, synced or backed up by the app.
+  forgotten. The app keeps no cache on disk, and nothing is synced or backed up by it.
 - **What it doesn't do.** No accounts, no sign-in, no analytics, no advertising, no tracking and no crash
   reporting service. There is no server of ours.
 - **Contacts.** If you choose Add to Contacts, the system's contact card opens and you decide whether to

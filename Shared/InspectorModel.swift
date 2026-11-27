@@ -7,7 +7,7 @@ import SocialSpecCore
 final class InspectorModel {
     enum State {
         case loading
-        case loaded(SocialProfile)
+        case loaded(SocialProfile, ParsedSite)
         case message(String)
     }
 
@@ -28,8 +28,10 @@ final class InspectorModel {
         }
         let outcome = await loader.load(ref)
         if case .found(let profile) = outcome {
+            let site = profile.site
+            let parsed = await Task.detached(priority: .userInitiated) { ParsedSite(site) }.value
             tab = profile.site.tabs.first ?? .blog
-            state = .loaded(profile)
+            state = .loaded(profile, parsed)
         } else {
             state = .message(outcome.message(for: ref) ?? "")
         }

@@ -6,8 +6,6 @@ struct FollowingView: View {
     let document: OPMLDocument?
     @State private var query = ""
 
-    init(opml: String) { document = OPML.parse(opml) }
-
     var body: some View {
         if let document {
             List {
