@@ -13,7 +13,7 @@ platforms:
     bundle_id: com.mph.SocialSpecInspector.Mac
     main_target: SocialSpecInspectorMac
     product_name: "SocialSpec Inspector"
-    profiles: [com.mph.SocialSpecInspector.Mac]   # embedded Developer ID profiles
+    profiles: [com.mph.SocialSpecInspector.Mac, com.mph.SocialSpecInspector.Mac.Share]   # embedded Developer ID profiles
     sparkle_key: socialspec-inspector-sparkle-ed25519.key     # filename under SPARKLE_KEY_DIR
     helpers: []                                  # extra signed binaries
 # Release gates: entitlements required in every signed Mac bundle, beyond the defaults (sandbox,
