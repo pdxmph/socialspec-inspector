@@ -4,11 +4,25 @@ import SocialSpecCore
 /// following.opml: who this person follows, grouped by their folders.
 struct FollowingView: View {
     let document: OPMLDocument?
+    /// The file as published, for handing the whole list to a reader.
+    let opml: String
+    let siteName: String
     @State private var query = ""
+
+    private var fileName: String {
+        "\(siteName.replacing(/[^\w .-]/, with: "")) following.opml"
+    }
 
     var body: some View {
         if let document {
             List {
+                Section {
+                    ShareLink(item: OPMLFile(text: opml, name: fileName), preview: SharePreview(fileName)) {
+                        Label("Share the Whole List (OPML)", systemImage: "square.and.arrow.up")
+                    }
+                } footer: {
+                    Text("Most feed readers can import this file to follow everyone on the list.")
+                }
                 Section {
                     ForEach(filtered(document)) { group in
                         Section(group.heading ?? "") {
@@ -88,5 +102,16 @@ enum Pasteboard {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(string, forType: .string)
         #endif
+    }
+}
+
+/// following.opml as a file, for sharing or importing into a reader.
+struct OPMLFile: Transferable {
+    let text: String
+    let name: String
+
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .xml) { Data($0.text.utf8) }
+            .suggestedFileName { $0.name }
     }
 }

@@ -72,8 +72,12 @@ struct InspectorView: View {
     private func loaded(_ profile: SocialProfile, _ parsed: ParsedSite) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(profile.account.displayName.isEmpty ? profile.account.acct : profile.account.displayName)
-                    .font(.title2.bold())
+                HStack(alignment: .firstTextBaseline) {
+                    Text(profile.account.displayName.isEmpty ? profile.account.acct : profile.account.displayName)
+                        .font(.title2.bold())
+                    Spacer()
+                    SiteActionsMenu(site: profile.site.origin, feed: profile.site.feedURL)
+                }
                 Text("@\(profile.account.acct)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -104,7 +108,9 @@ struct InspectorView: View {
                 AboutView(document: document, fileURL: site.aboutURL ?? site.origin, fetcher: model.loader.fetcher)
             }
         case .following:
-            if site.following != nil { FollowingView(document: parsed.following) }
+            if let opml = site.following {
+                FollowingView(document: parsed.following, opml: opml, siteName: site.origin.displayHost)
+            }
         case .contact:
             if let vcard = site.contact, let card = parsed.contact {
                 ContactView(vcard: vcard, card: card, siteName: site.origin.displayHost)
@@ -117,5 +123,32 @@ struct InspectorView: View {
 struct UnreadableFileView: View {
     var body: some View {
         ContentUnavailableView("Couldn't read this file.", systemImage: "doc.questionmark")
+    }
+}
+
+/// Copy or hand on this person's feed and site, for a reader or your own following list.
+private struct SiteActionsMenu: View {
+    let site: URL
+    let feed: URL?
+
+    var body: some View {
+        Menu {
+            if let feed {
+                Button("Copy Feed URL", systemImage: "doc.on.doc") { Pasteboard.copy(feed.absoluteString) }
+                ShareLink("Share Feed…", item: feed)
+                Divider()
+            }
+            Button("Copy Site URL", systemImage: "link") { Pasteboard.copy(site.absoluteString) }
+            Link(destination: site) { Label("Open Site", systemImage: "safari") }
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .font(.title3)
+                .accessibilityLabel("Feed and site")
+        }
+        #if os(macOS)
+        .menuStyle(.borderlessButton)
+        .menuIndicator(.hidden)
+        .fixedSize()
+        #endif
     }
 }
