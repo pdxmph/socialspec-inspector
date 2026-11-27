@@ -5,3 +5,4 @@ build/
 .claude/
 .superpowers/
 .build/
+.wrangler/
