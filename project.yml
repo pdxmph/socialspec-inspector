@@ -33,6 +33,7 @@ targets:
     sources:
       - path: SocialSpecInspector
       - path: Shared
+      - path: App
     dependencies:
       - package: SocialSpecCore
         product: SocialSpecCore
@@ -80,6 +81,7 @@ targets:
     sources:
       - path: SocialSpecInspectorMac
       - path: Shared
+      - path: App
     dependencies:
       - package: SocialSpecCore
         product: SocialSpecCore

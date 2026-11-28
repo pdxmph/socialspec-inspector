@@ -12,6 +12,8 @@ If the website on that profile publishes [SocialSpec](https://socialspec.org) fi
 
 You can also open the app and paste a profile link or `@user@server`.
 
+**Keyboard shortcut:** the app adds an **Inspect a Profile** action to Shortcuts. Copy a profile's link (in Ivory: Copy Link), then run the action; with no profile given it uses the clipboard. To give it a key, open Shortcuts, make a shortcut from the action, and add a keyboard shortcut in its details (Mac), or run it from Spotlight or Siri.
+
 <p>
   <img src="docs/screenshots/iphone-blog.png" width="200" alt="A profile's Blog tab: the site's latest posts">
   <img src="docs/screenshots/iphone-about.png" width="200" alt="The About tab: the site's about.md">

@@ -9,6 +9,7 @@ struct HomeView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     private let store = RecentLookupStore.shared
+    private let router = InspectRouter.shared
 
     private var canInspect: Bool { ProfileLink.parse(query) != nil }
 
@@ -74,6 +75,9 @@ struct HomeView: View {
             .formStyle(.grouped)
             .navigationTitle("SocialSpec Inspector")
             .onAppear(perform: reloadRecents)
+            .onChange(of: router.pending?.id, initial: true) { _, _ in
+                if let request = router.pending { inspecting = request; router.pending = nil }
+            }
             .onChange(of: scenePhase) { _, phase in if phase == .active { reloadRecents() } }
             #if DEBUG
             .task(openFromLaunchArguments)
