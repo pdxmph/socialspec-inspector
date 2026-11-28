@@ -46,3 +46,5 @@ https://gist.github.com/pdxmph/f229429d549d69cc4753bb7cd6041a34
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The app icon is the official SocialSpec mark, from [socialspec.org](https://socialspec.org), used as published, not a variant. It is not covered by the MIT license.
