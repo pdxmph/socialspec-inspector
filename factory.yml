@@ -12,6 +12,8 @@ platforms:
     # factory release and testflight refresh them in pre-flight (a new device is picked up).
     profiles: [com.mph.SocialSpecInspector, com.mph.SocialSpecInspector.Share]
     capabilities: {com.mph.SocialSpecInspector: [APP_GROUPS], com.mph.SocialSpecInspector.Share: [APP_GROUPS]}
+    # Each factory testflight build goes to these groups (Public has the public link); external ones get a Beta App Review submission.
+    testflight_groups: [Public]
   mac:
     scheme: SocialSpecInspectorMac
     bundle_id: com.mph.SocialSpecInspector.Mac
