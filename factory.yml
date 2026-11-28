@@ -9,7 +9,7 @@ platforms:
     bundle_id: com.mph.SocialSpecInspector
     iconset: SocialSpecInspector/Assets.xcassets/AppIcon.appiconset   # the icon on the install page
     # Manually signed (the App Group): development profiles made by `factory profiles --ios --yes`.
-    # Re-run it after adding a device.
+    # factory release and testflight refresh them in pre-flight (a new device is picked up).
     profiles: [com.mph.SocialSpecInspector, com.mph.SocialSpecInspector.Share]
     capabilities: {com.mph.SocialSpecInspector: [APP_GROUPS], com.mph.SocialSpecInspector.Share: [APP_GROUPS]}
   mac:
