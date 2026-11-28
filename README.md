@@ -15,7 +15,7 @@ You can also open the app and paste a profile link or `@user@server`.
 ## Install
 
 - **Mac:** https://dist.puddingtime.net/socialspec-inspector/mac/install.html (notarized, updates itself)
-- **iPhone and iPad:** TestFlight link coming soon
+- **iPhone and iPad:** https://testflight.apple.com/join/xhgXDUZd (TestFlight; install the TestFlight app first)
 
 ## How it decides what to trust
 
