@@ -12,6 +12,14 @@ If the website on that profile publishes [SocialSpec](https://socialspec.org) fi
 
 You can also open the app and paste a profile link or `@user@server`.
 
+<p>
+  <img src="docs/screenshots/iphone-blog.png" width="200" alt="A profile's Blog tab: the site's latest posts">
+  <img src="docs/screenshots/iphone-about.png" width="200" alt="The About tab: the site's about.md">
+  <img src="docs/screenshots/iphone-following.png" width="200" alt="The Following tab: the feeds they follow, each ready to share to a reader">
+  <img src="docs/screenshots/iphone-contact.png" width="200" alt="The Contact tab: their contact card, with Add to Contacts">
+  <img src="docs/screenshots/iphone-home.png" width="200" alt="The home screen: look someone up, recent lookups, how to use it">
+</p>
+
 ## Install
 
 - **Mac:** https://dist.puddingtime.net/socialspec-inspector/mac/install.html (notarized, updates itself)

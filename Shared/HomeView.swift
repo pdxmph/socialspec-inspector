@@ -75,15 +75,33 @@ struct HomeView: View {
             .navigationTitle("SocialSpec Inspector")
             .onAppear(perform: reloadRecents)
             .onChange(of: scenePhase) { _, phase in if phase == .active { reloadRecents() } }
+            #if DEBUG
+            .task(openFromLaunchArguments)
+            #endif
             .sheet(item: $inspecting, onDismiss: reloadRecents) { request in
-                InspectorView(model: InspectorModel(input: [request.text], loader: .live),
-                              onClose: { inspecting = nil })
+                InspectorView(model: model(for: request), onClose: { inspecting = nil })
                     #if os(macOS)
                     .frame(minWidth: 440, minHeight: 600)
                     #endif
             }
         }
     }
+
+    private func model(for request: InspectRequest) -> InspectorModel {
+        let model = InspectorModel(input: [request.text], loader: .live)
+        model.preferredTab = request.tab
+        return model
+    }
+
+    #if DEBUG
+    /// Debug builds only, for screenshots: `-inspect @user@server` opens that profile at launch, and
+    /// `-inspectTab following` (blog, about, following, contact) picks the tab it opens on.
+    private func openFromLaunchArguments() async {
+        let defaults = UserDefaults.standard
+        guard inspecting == nil, let text = defaults.string(forKey: "inspect") else { return }
+        inspecting = InspectRequest(text: text, tab: defaults.string(forKey: "inspectTab").flatMap(InspectorTab.init))
+    }
+    #endif
 
     private func reloadRecents() {
         recents = store?.all() ?? []
@@ -108,4 +126,6 @@ struct HomeView: View {
 struct InspectRequest: Identifiable {
     let id = UUID()
     let text: String
+    /// The tab to open on, when not the first.
+    var tab: InspectorTab? = nil
 }

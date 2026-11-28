@@ -19,6 +19,8 @@ final class InspectorModel {
     /// What the load is waiting on, shown under the spinner.
     private(set) var step: LoadStep?
     var tab: InspectorTab = .blog
+    /// The tab to open on when the site has it; otherwise the first one it has.
+    var preferredTab: InspectorTab?
 
     init(input: [String], loader: ProfileLoader, recents: RecentLookupStore? = .shared) {
         self.input = input
@@ -38,7 +40,8 @@ final class InspectorModel {
             recents?.record(handle: ref.acct, name: profile.account.displayName)
             let site = profile.site
             let parsed = await Task.detached(priority: .userInitiated) { ParsedSite(site) }.value
-            tab = profile.site.tabs.first ?? .blog
+            let tabs = profile.site.tabs
+            tab = preferredTab.flatMap { tabs.contains($0) ? $0 : nil } ?? tabs.first ?? .blog
             state = .loaded(profile, parsed)
         } else {
             state = .message(outcome.message(for: ref) ?? "")
