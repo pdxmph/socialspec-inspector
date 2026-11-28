@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- SocialSpec Inspector app icon (macOS): the iOS artwork on the macOS tile (824 px, 100 px inset) with its shadow. -->
+<defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".28"/></filter>
+<clipPath id="c"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="#FAF6EF" filter="url(#s)"/>
+<g clip-path="url(#c)"><g transform="translate(100 100) scale(0.8046875)">
+<path d="M195,800 Q195,838 235,838 L790,838 Q830,838 830,800 L830,470 C830,310 690,205 512,205 C334,205 195,310 195,470 Z" fill="#000"/>
+<circle cx="276" cy="575" r="54" fill="#BA8ED8"/>
+<circle cx="748" cy="575" r="54" fill="#6FCB7B"/>
+<circle cx="500" cy="515" r="168" fill="#2a2a2a"/>
+<circle cx="500" cy="515" r="128" fill="#F5D27C"/>
+<circle cx="500" cy="515" r="168" fill="none" stroke="#FAF6EF" stroke-width="30"/>
+<line x1="625" y1="640" x2="735" y2="750" stroke="#FAF6EF" stroke-width="58" stroke-linecap="round"/>
+<path d="M420,440 A110,110 0 0 1 520,405" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="16" stroke-linecap="round"/>
+</g></g>
+</svg>

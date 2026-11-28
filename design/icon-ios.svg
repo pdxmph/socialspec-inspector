@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- SocialSpec Inspector app icon (iOS, full bleed): the SocialSpec mark's arch and dots, with a lens on the middle dot. -->
+<rect width="1024" height="1024" fill="#FAF6EF"/>
+<path d="M195,800 Q195,838 235,838 L790,838 Q830,838 830,800 L830,470 C830,310 690,205 512,205 C334,205 195,310 195,470 Z" fill="#000"/>
+<circle cx="276" cy="575" r="54" fill="#BA8ED8"/>
+<circle cx="748" cy="575" r="54" fill="#6FCB7B"/>
+<circle cx="500" cy="515" r="168" fill="#2a2a2a"/>
+<circle cx="500" cy="515" r="128" fill="#F5D27C"/>
+<circle cx="500" cy="515" r="168" fill="none" stroke="#FAF6EF" stroke-width="30"/>
+<line x1="625" y1="640" x2="735" y2="750" stroke="#FAF6EF" stroke-width="58" stroke-linecap="round"/>
+<path d="M420,440 A110,110 0 0 1 520,405" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="16" stroke-linecap="round"/>
+</svg>
