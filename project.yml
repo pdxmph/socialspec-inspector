@@ -9,7 +9,7 @@ packages:
   SocialSpecCore:
     path: .
   FactoryUpdates:                      # in-app updates for ad hoc iOS builds (factory: swift/FactoryUpdates)
-    path: ../factory/swift/FactoryUpdates
+    path: .factory/swift/FactoryUpdates
   MarkdownUI:
     url: https://github.com/gonzalezreal/swift-markdown-ui
     exactVersion: 2.4.1
