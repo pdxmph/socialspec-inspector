@@ -1,4 +1,5 @@
 build/
+.factory
 *.xcodeproj
 .DS_Store
 .swiftpm/
